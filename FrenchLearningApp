@@ -1,0 +1,541 @@
+import streamlit as st
+import random
+import json
+from datetime import datetime
+import time
+
+class FrenchLearningApp:
+    def __init__(self):
+        self.initialize_session_state()
+        self.load_content()
+    
+    def initialize_session_state(self):
+        if 'current_unit' not in st.session_state:
+            st.session_state.current_unit = 1
+        if 'user_progress' not in st.session_state:
+            st.session_state.user_progress = {}
+        if 'streak' not in st.session_state:
+            st.session_state.streak = 0
+        if 'last_login' not in st.session_state:
+            st.session_state.last_login = None
+        if 'xp' not in st.session_state:
+            st.session_state.xp = 0
+        if 'current_lesson' not in st.session_state:
+            st.session_state.current_lesson = "pronunciation"
+    
+    def load_content(self):
+        # Content structured according to the book
+        self.content = {
+            "pronunciation": {
+                "title": "French Pronunciation",
+                "lessons": self.get_pronunciation_lessons()
+            },
+            "getting_to_know_people": {
+                "title": "Getting to Know People",
+                "lessons": self.get_greetings_lessons()
+            },
+            "arrival": {
+                "title": "Arrival - Finding Accommodation",
+                "lessons": self.get_arrival_lessons()
+            },
+            "sightseeing": {
+                "title": "Seeing the Sights",
+                "lessons": self.get_sightseeing_lessons()
+            },
+            "food": {
+                "title": "Ordering Food",
+                "lessons": self.get_food_lessons()
+            },
+            "shopping": {
+                "title": "At the Store",
+                "lessons": self.get_shopping_lessons()
+            }
+        }
+    
+    def get_pronunciation_lessons(self):
+        return [
+            {
+                "type": "pronunciation_guide",
+                "title": "Vowels",
+                "content": {
+                    "a, à": {"symbol": "a", "example": "ma (ma) my"},
+                    "a, à": {"symbol": "ah", "example": "pas (pah) step"},
+                    "é, er, ez, et": {"symbol": "ay", "example": "musée (mew-zay) museum"},
+                    "e + consonants": {"symbol": "eh", "example": "appelle (a-pehl) call"},
+                    "e, eu": {"symbol": "uh", "example": "le (luh) the"},
+                    "i, y": {"symbol": "ee", "example": "valise (va-leez) suitcase"}
+                }
+            },
+            {
+                "type": "pronunciation_guide",
+                "title": "Consonants",
+                "content": {
+                    "c (before e, i, y)": {"pronunciation": "SS", "example": "merci (mehr-see) thank you"},
+                    "g (before e, i, y)": {"pronunciation": "ZH", "example": "rouge (roozh) red"},
+                    "gn": {"pronunciation": "NY", "example": "oignon (o-nyohn) onion"},
+                    "h": {"pronunciation": "silent", "example": "hôtel (oh-tehl) hotel"},
+                    "r": {"pronunciation": "rolled R", "example": "rouge (roozh) red"}
+                }
+            },
+            {
+                "type": "practice",
+                "title": "Practice Pronunciation",
+                "words": [
+                    {"french": "bonjour", "english": "hello", "pronunciation": "bohn-zhoor"},
+                    {"french": "merci", "english": "thank you", "pronunciation": "mehr-see"},
+                    {"french": "au revoir", "english": "goodbye", "pronunciation": "oh ruh-vwahr"},
+                    {"french": "s'il vous plaît", "english": "please", "pronunciation": "seel voo pleh"}
+                ]
+            }
+        ]
+    
+    def get_greetings_lessons(self):
+        return [
+            {
+                "type": "dialogue",
+                "title": "Basic Greetings",
+                "dialogue": [
+                    {"speaker": "Marc", "french": "Bonjour, Monsieur.", "english": "Hello/Good day, Sir."},
+                    {"speaker": "Employé", "french": "Bonjour. Vous désirez quelque chose?", "english": "Hello. May I help you?"},
+                    {"speaker": "Marc", "french": "Oui. Je cherche mes valises.", "english": "Yes. I am looking for my suitcases."},
+                    {"speaker": "Employé", "french": "Bien. Comment vous appelez-vous?", "english": "Well. What is your name?"},
+                    {"speaker": "Marc", "french": "Je m'appelle Marc Smith.", "english": "My name is Mark Smith."}
+                ]
+            },
+            {
+                "type": "vocabulary",
+                "title": "Useful Phrases",
+                "words": [
+                    {"french": "Comment allez-vous?", "english": "How are you?", "pronunciation": "ko-mahn ta-lay voo"},
+                    {"french": "Je vais bien", "english": "I am well", "pronunciation": "zhuh vay byan"},
+                    {"french": "Enchanté", "english": "Delighted/Nice to meet you", "pronunciation": "ahn-shahn-tay"},
+                    {"french": "Je vous en prie", "english": "You're welcome", "pronunciation": "zhuh voo zahn pree"},
+                    {"french": "À bientôt", "english": "See you soon", "pronunciation": "a byan-toh"}
+                ]
+            },
+            {
+                "type": "grammar",
+                "title": "Subject Pronouns",
+                "content": {
+                    "je": "I",
+                    "tu": "You (familiar)",
+                    "vous": "You (formal/plural)",
+                    "il": "He",
+                    "elle": "She",
+                    "nous": "We",
+                    "ils": "They (masculine)",
+                    "elles": "They (feminine)"
+                }
+            }
+        ]
+    
+    def get_arrival_lessons(self):
+        return [
+            {
+                "type": "dialogue",
+                "title": "Hotel Reservation",
+                "dialogue": [
+                    {"speaker": "Marc", "french": "Excusez-moi, monsieur. J'ai retenu deux chambres pour ce soir.", "english": "Excuse me, sir. I have a reservation for 2 rooms for tonight."},
+                    {"speaker": "Employé", "french": "Bonjour. Oui, nous avons votre réservation.", "english": "Good afternoon. Yes, we have your reservation."},
+                    {"speaker": "Marc", "french": "Est-ce que le petit déjeuner est compris?", "english": "Is breakfast included?"},
+                    {"speaker": "Employé", "french": "Mais oui, monsieur.", "english": "Oh yes, sir."}
+                ]
+            },
+            {
+                "type": "vocabulary",
+                "title": "Hotel Vocabulary",
+                "words": [
+                    {"french": "l'hôtel", "english": "hotel", "pronunciation": "loh-tel"},
+                    {"french": "la chambre", "english": "room", "pronunciation": "lah shahm-bruh"},
+                    {"french": "la salle de bain", "english": "bathroom", "pronunciation": "lah sal duh ban"},
+                    {"french": "la réservation", "english": "reservation", "pronunciation": "lah ray-zehr-va-syohn"},
+                    {"french": "le passeport", "english": "passport", "pronunciation": "luh pahs-por"}
+                ]
+            }
+        ]
+    
+    def get_sightseeing_lessons(self):
+        return [
+            {
+                "type": "dialogue",
+                "title": "Asking for Directions",
+                "dialogue": [
+                    {"speaker": "Anne", "french": "Paul, demandons à l'agent de police où est le musée.", "english": "Paul, let's ask the policeman where the museum is."},
+                    {"speaker": "Paul", "french": "Excusez-moi, Monsieur l'agent, pouvez-vous nous dire où est le musée?", "english": "Excuse me, Sir, can you tell us where the museum is?"},
+                    {"speaker": "Agent", "french": "Certainement. Continuez tout droit.", "english": "Certainly. Continue straight ahead."},
+                    {"speaker": "Agent", "french": "Tournez à droite. Continuez jusqu'à la rue Voltaire.", "english": "Turn right. Continue to Voltaire Street."}
+                ]
+            },
+            {
+                "type": "vocabulary",
+                "title": "Directions & Transportation",
+                "words": [
+                    {"french": "tout droit", "english": "straight ahead", "pronunciation": "too drwah"},
+                    {"french": "à droite", "english": "to the right", "pronunciation": "a drwaht"},
+                    {"french": "à gauche", "english": "to the left", "pronunciation": "a gohsh"},
+                    {"french": "le métro", "english": "subway", "pronunciation": "luh may-troh"},
+                    {"french": "l'autobus", "english": "bus", "pronunciation": "loh-toh-boos"}
+                ]
+            }
+        ]
+    
+    def get_food_lessons(self):
+        return [
+            {
+                "type": "dialogue",
+                "title": "At the Restaurant",
+                "dialogue": [
+                    {"speaker": "Client", "french": "Je voudrais une table pour deux, s'il vous plaît.", "english": "I would like a table for two, please."},
+                    {"speaker": "Serveur", "french": "Bien sûr, Monsieur. Voici le menu.", "english": "Of course, Sir. Here is the menu."},
+                    {"speaker": "Client", "french": "Qu'est-ce que vous recommandez?", "english": "What do you recommend?"},
+                    {"speaker": "Serveur", "french": "Le coq au vin est excellent aujourd'hui.", "english": "The coq au vin is excellent today."}
+                ]
+            },
+            {
+                "type": "vocabulary",
+                "title": "Food & Dining",
+                "words": [
+                    {"french": "le petit déjeuner", "english": "breakfast", "pronunciation": "luh puh-tee day-zhuh-nay"},
+                    {"french": "le déjeuner", "english": "lunch", "pronunciation": "luh day-zhuh-nay"},
+                    {"french": "le dîner", "english": "dinner", "pronunciation": "luh dee-nay"},
+                    {"french": "l'addition", "english": "the bill", "pronunciation": "la-dee-syohn"},
+                    {"french": "le pourboire", "english": "tip", "pronunciation": "luh poor-bwahr"}
+                ]
+            },
+            {
+                "type": "practice",
+                "title": "Ordering Food",
+                "words": [
+                    {"french": "Je voudrais...", "english": "I would like...", "pronunciation": "zhuh voo-dray"},
+                    {"french": "L'addition, s'il vous plaît", "english": "The check, please", "pronunciation": "la-dee-syohn seel voo pleh"},
+                    {"french": "C'est délicieux", "english": "It's delicious", "pronunciation": "say day-lee-syuh"},
+                    {"french": "Une carafe d'eau", "english": "A carafe of water", "pronunciation": "ewn ka-raf doh"}
+                ]
+            }
+        ]
+    
+    def get_shopping_lessons(self):
+        return [
+            {
+                "type": "dialogue",
+                "title": "Clothing Store",
+                "dialogue": [
+                    {"speaker": "Client", "french": "Je voudrais essayer cette chemise.", "english": "I would like to try on this shirt."},
+                    {"speaker": "Vendeur", "french": "Quelle taille faites-vous?", "english": "What size are you?"},
+                    {"speaker": "Client", "french": "Je fais du quarante.", "english": "I wear size 40."},
+                    {"speaker": "Vendeur", "french": "La cabine d'essayage est là-bas.", "english": "The fitting room is over there."}
+                ]
+            },
+            {
+                "type": "vocabulary",
+                "title": "Shopping Vocabulary",
+                "words": [
+                    {"french": "le magasin", "english": "store", "pronunciation": "luh ma-ga-zan"},
+                    {"french": "acheter", "english": "to buy", "pronunciation": "ash-tay"},
+                    {"french": "essayer", "english": "to try on", "pronunciation": "eh-say-yay"},
+                    {"french": "la taille", "english": "size", "pronunciation": "lah tahy"},
+                    {"french": "combien ça coûte?", "english": "how much does it cost?", "pronunciation": "kohm-byahn sah koot"}
+                ]
+            }
+        ]
+    
+    def check_streak(self):
+        today = datetime.now().date()
+        if st.session_state.last_login != today:
+            if st.session_state.last_login:
+                yesterday = st.session_state.last_login + timedelta(days=1)
+                if yesterday == today:
+                    st.session_state.streak += 1
+                else:
+                    st.session_state.streak = 1
+            else:
+                st.session_state.streak = 1
+            st.session_state.last_login = today
+    
+    def render_lesson(self, lesson):
+        lesson_type = lesson["type"]
+        
+        if lesson_type == "pronunciation_guide":
+            self.render_pronunciation_guide(lesson)
+        elif lesson_type == "dialogue":
+            self.render_dialogue(lesson)
+        elif lesson_type == "vocabulary":
+            self.render_vocabulary(lesson)
+        elif lesson_type == "grammar":
+            self.render_grammar(lesson)
+        elif lesson_type == "practice":
+            self.render_practice(lesson)
+    
+    def render_pronunciation_guide(self, lesson):
+        st.subheader(lesson["title"])
+        
+        for sound, details in lesson["content"].items():
+            col1, col2, col3 = st.columns([2, 1, 3])
+            with col1:
+                st.write(f"**{sound}**")
+            with col2:
+                st.write(f"`{details['symbol']}`")
+            with col3:
+                st.write(details["example"])
+        
+        st.markdown("---")
+    
+    def render_dialogue(self, lesson):
+        st.subheader(lesson["title"])
+        
+        for line in lesson["dialogue"]:
+            col1, col2 = st.columns([1, 2])
+            with col1:
+                st.info(f"**{line['speaker']}**")
+            with col2:
+                st.write(f"*{line['french']}*")
+                st.write(f"→ {line['english']}")
+        
+        # Practice section
+        if st.button("Practice this dialogue"):
+            self.practice_dialogue(lesson["dialogue"])
+        
+        st.markdown("---")
+    
+    def practice_dialogue(self, dialogue):
+        st.subheader("Practice Speaking")
+        
+        for i, line in enumerate(dialogue):
+            st.write(f"**{line['speaker']}:** {line['french']}")
+            st.write(f"*Pronunciation:* {getattr(line, 'pronunciation', 'Check audio')}")
+            st.write(f"*English:* {line['english']}")
+            
+            # Add audio playback placeholder
+            st.write("🎧 *Click to hear pronunciation*")
+            
+            if i < len(dialogue) - 1:
+                st.markdown("---")
+    
+    def render_vocabulary(self, lesson):
+        st.subheader(lesson["title"])
+        
+        # Display vocabulary in a table format
+        for word in lesson["words"]:
+            col1, col2, col3 = st.columns([2, 2, 2])
+            with col1:
+                st.write(f"**{word['french']}**")
+            with col2:
+                st.write(word["english"])
+            with col3:
+                st.write(f"`{word['pronunciation']}`")
+        
+        # Practice quiz
+        if st.button("Test your vocabulary"):
+            self.vocabulary_quiz(lesson["words"])
+        
+        st.markdown("---")
+    
+    def vocabulary_quiz(self, words):
+        st.subheader("Vocabulary Quiz")
+        
+        # Select random words for the quiz
+        quiz_words = random.sample(words, min(5, len(words)))
+        score = 0
+        
+        for i, word in enumerate(quiz_words):
+            st.write(f"**Question {i+1}:** What does '{word['french']}' mean?")
+            
+            # Generate multiple choice options
+            options = [word["english"]]
+            while len(options) < 4:
+                random_word = random.choice(words)
+                if random_word["english"] not in options:
+                    options.append(random_word["english"])
+            
+            random.shuffle(options)
+            
+            selected = st.radio(f"Select the correct meaning:", options, key=f"quiz_{i}")
+            
+            if selected == word["english"]:
+                st.success("✓ Correct!")
+                score += 1
+            else:
+                st.error(f"✗ Incorrect. The correct answer is: {word['english']}")
+            
+            st.markdown("---")
+        
+        st.write(f"**Your score: {score}/{len(quiz_words)}**")
+        
+        if score == len(quiz_words):
+            st.balloons()
+            st.session_state.xp += 10
+            st.success("🎉 Excellent! +10 XP")
+    
+    def render_grammar(self, lesson):
+        st.subheader(lesson["title"])
+        
+        for french, english in lesson["content"].items():
+            col1, col2 = st.columns([1, 1])
+            with col1:
+                st.write(f"**{french}**")
+            with col2:
+                st.write(english)
+        
+        st.markdown("---")
+    
+    def render_practice(self, lesson):
+        st.subheader(lesson["title"])
+        
+        for word in lesson["words"]:
+            col1, col2, col3 = st.columns([2, 2, 2])
+            with col1:
+                st.write(f"**{word['french']}**")
+            with col2:
+                st.write(word["english"])
+            with col3:
+                st.write(f"`{word['pronunciation']}`")
+        
+        # Speaking practice
+        if st.button("Practice speaking these phrases"):
+            self.speaking_practice(lesson["words"])
+        
+        st.markdown("---")
+    
+    def speaking_practice(self, words):
+        st.subheader("Speaking Practice")
+        st.write("Repeat after the audio for each phrase:")
+        
+        for word in words:
+            st.write(f"**Phrase:** {word['french']}")
+            st.write(f"**Pronunciation:** {word['pronunciation']}")
+            st.write(f"**Meaning:** {word['english']}")
+            st.write("🎤 *Record yourself saying this phrase*")
+            st.markdown("---")
+    
+    def render_sidebar(self):
+        with st.sidebar:
+            st.title("🇫🇷 Fast & Fun French")
+            
+            # User profile
+            st.subheader("Your Progress")
+            st.write(f"🔥 Streak: {st.session_state.streak} days")
+            st.write(f"⭐ XP: {st.session_state.xp}")
+            
+            # Progress bar
+            progress = min(st.session_state.xp / 100, 1.0)
+            st.progress(progress)
+            st.write(f"Level: {st.session_state.xp // 100 + 1}")
+            
+            # Navigation
+            st.subheader("Lessons")
+            for section_id, section in self.content.items():
+                if st.button(section["title"]):
+                    st.session_state.current_lesson = section_id
+            
+            # Quick practice
+            st.subheader("Quick Practice")
+            if st.button("Vocabulary Review"):
+                self.random_vocabulary_review()
+            
+            if st.button("Pronunciation Practice"):
+                self.pronunciation_challenge()
+    
+    def random_vocabulary_review(self):
+        # Collect all vocabulary from all lessons
+        all_vocab = []
+        for section in self.content.values():
+            for lesson in section["lessons"]:
+                if "words" in lesson:
+                    all_vocab.extend(lesson["words"])
+        
+        if all_vocab:
+            st.session_state.current_lesson = "practice"
+            practice_lesson = {
+                "type": "practice",
+                "title": "Vocabulary Review",
+                "words": random.sample(all_vocab, min(10, len(all_vocab)))
+            }
+            self.render_practice(practice_lesson)
+    
+    def pronunciation_challenge(self):
+        st.subheader("Pronunciation Challenge")
+        st.write("Listen and repeat these common French sounds:")
+        
+        challenges = [
+            {"sound": "r", "words": ["rouge", "merci", "frère"], "tip": "Roll your R at the back of your throat"},
+            {"sound": "u", "words": ["tu", "sur", "vu"], "tip": "Say 'ee' with rounded lips"},
+            {"sound": "gn", "words": ["oignon", "montagne", "compagnie"], "tip": "Like 'ni' in 'onion'"},
+            {"sound": "eu", "words": ["feu", "peu", "bleu"], "tip": "Between 'uh' and 'ew'"}
+        ]
+        
+        for challenge in challenges:
+            st.write(f"**Sound:** {challenge['sound']}")
+            st.write(f"**Examples:** {', '.join(challenge['words'])}")
+            st.write(f"**Tip:** {challenge['tip']}")
+            st.write("🎧 Listen and repeat")
+            st.markdown("---")
+    
+    def render_main_content(self):
+        st.title("🇫🇷 Learn French the Fast and Fun Way")
+        
+        current_section = self.content[st.session_state.current_lesson]
+        st.header(current_section["title"])
+        
+        # Lesson navigation
+        lessons = current_section["lessons"]
+        if "lesson_index" not in st.session_state:
+            st.session_state.lesson_index = 0
+        
+        col1, col2, col3 = st.columns([1, 2, 1])
+        with col1:
+            if st.button("← Previous") and st.session_state.lesson_index > 0:
+                st.session_state.lesson_index -= 1
+        with col3:
+            if st.button("Next →") and st.session_state.lesson_index < len(lessons) - 1:
+                st.session_state.lesson_index += 1
+        
+        # Current lesson
+        current_lesson = lessons[st.session_state.lesson_index]
+        self.render_lesson(current_lesson)
+        
+        # Progress indicator
+        st.write(f"Lesson {st.session_state.lesson_index + 1} of {len(lessons)}")
+        
+        # Complete lesson button
+        if st.button("Complete Lesson"):
+            st.session_state.xp += 5
+            st.success("🎉 Lesson completed! +5 XP")
+            time.sleep(1)
+            st.rerun()
+    
+    def run(self):
+        self.check_streak()
+        self.render_sidebar()
+        self.render_main_content()
+
+# Initialize and run the app
+def main():
+    st.set_page_config(
+        page_title="Learn French - Fast & Fun Way",
+        page_icon="🇫🇷",
+        layout="wide"
+    )
+    
+    # Add custom CSS for better styling
+    st.markdown("""
+    <style>
+    .main-header {
+        font-size: 2.5rem;
+        color: #1f77b4;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .lesson-card {
+        background-color: #f0f2f6;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin: 1rem 0;
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    
+    app = FrenchLearningApp()
+    app.run()
+
+if __name__ == "__main__":
+    main()
