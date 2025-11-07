@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrançaisPR - French for Canadian PR</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            background: var(--dark);
+            height: 8px;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: var(--success);
+            height: 100%;
+            width: 1%;
+            transition: width 0.5s ease;
+        }
+        
+        /* Navigation */
+        .nav {
+            display: flex;
+            background: var(--secondary);
+            padding: 0;
+        }
+        
+        .nav-item {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            border-right: 1px solid rgba(255,255,255,0.1);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: var(--primary);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 30px;
+            min-height: 500px;
+        }
+        
+        .screen {
+            display: none;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        /* Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Lesson Styles */
+        .lesson-section {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .vocabulary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .vocab-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid var(--secondary);
+            cursor: pointer;
+        }
+        
+        .vocab-card:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Voice Recorder */
+        .voice-recorder {
+            text-align: center;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .record-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .record-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .record-btn.recording {
+            background: #c0392b;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Quiz Styles */
+        .quiz-container {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .quiz-question {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .quiz-option {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--secondary);
+        }
+        
+        .quiz-option.selected {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Buttons */
+        .btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 5px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: var(--primary);
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-content {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🇫🇷 FrançaisPR</h1>
+            <p>90-Day French Course for Canadian PR Test</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div id="dayCounter">Day 1/90</div>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="nav">
+            <div class="nav-item active" onclick="showScreen('dashboard')">Dashboard</div>
+            <div class="nav-item" onclick="showScreen('todayLesson')">Today's Lesson</div>
+            <div class="nav-item" onclick="showScreen('vocabulary')">Vocabulary</div>
+            <div class="nav-item" onclick="showScreen('voiceNotes')">Voice Practice</div>
+            <div class="nav-item" onclick="showScreen('quiz')">Quiz</div>
+            <div class="nav-item" onclick="showScreen('progress')">Progress</div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Screen -->
+            <div id="dashboard" class="screen active">
+                <h2>Welcome to Your French Journey! 🎯</h2>
+                <p>You're preparing for your Canadian PR test. Let's make every day count!</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="currentDay">1</div>
+                        <div>Current Day</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="wordsLearned">0</div>
+                        <div>Words Learned</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="streakDays">1</div>
+                        <div>Day Streak</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="completionRate">0%</div>
+                        <div>Course Completion</div>
+                    </div>
+                </div>
+                
+                <div class="lesson-section">
+                    <h3>📚 Today's Focus: Basic Greetings</h3>
+                    <p><strong>Time Required:</strong> 60-90 minutes</p>
+                    <p><strong>Topics:</strong> Bonjour, Au revoir, Introductions, Numbers 1-10</p>
+                    <button class="btn btn-success" onclick="showScreen('todayLesson')">Start Today's Lesson</button>
+                </div>
+                
+                <div class="lesson-section">
+                    <h3>🎯 Canadian PR Test Tip</h3>
+                    <p>Focus on clear pronunciation and practical vocabulary used in daily Canadian life. Practice introducing yourself and your profession.</p>
+                </div>
+            </div>
+            
+            <!-- Today's Lesson Screen -->
+            <div id="todayLesson" class="screen">
+                <h2>Day 1: Basic Greetings & Introductions</h2>
+                
+                <div class="lesson-section">
+                    <h3>🎯 Learning Objectives</h3>
+                    <ul>
+                        <li>Learn basic French greetings</li>
+                        <li>Introduce yourself</li>
+                        <li>Count from 1 to 10</li>
+                        <li>Ask "How are you?"</li>
+                    </ul>
+                </div>
+                
+                <div class="lesson-section">
+                    <h3>📝 Essential Vocabulary</h3>
+                    <div class="vocabulary-grid">
+                        <div class="vocab-card" onclick="playAudio('bonjour')">Bonjour<br><small>Hello</small></div>
+                        <div class="vocab-card" onclick="playAudio('aurevoir')">Au revoir<br><small>Goodbye</small></div>
+                        <div class="vocab-card" onclick="playAudio('merci')">Merci<br><small>Thank you</small></div>
+                        <div class="vocab-card" onclick="playAudio('silvousplait')">S'il vous plaît<br><small>Please</small></div>
+                        <div class="vocab-card" onclick="playAudio('oui')">Oui<br><small>Yes</small></div>
+                        <div class="vocab-card" onclick="playAudio('non')">Non<br><small>No</small></div>
+                    </div>
+                </div>
+                
+                <div class="lesson-section">
+                    <h3>💬 Useful Phrases</h3>
+                    <div class="vocabulary-grid">
+                        <div class="vocab-card" onclick="playAudio('jemaapelle')">Je m'appelle...<br><small>My name is...</small></div>
+                        <div class="vocab-card" onclick="playAudio('commentcava')">Comment ça va?<br><small>How are you?</small></div>
+                        <div class="vocab-card" onclick="playAudio('etvous')">Et vous?<br><small>And you?</small></div>
+                        <div class="vocab-card" onclick="playAudio('jesuis')">Je suis...<br><small>I am...</small></div>
+                    </div>
+                </div>
+                
+                <div class="voice-recorder">
+                    <h3>🎤 Voice Practice</h3>
+                    <p>Practice saying these phrases out loud:</p>
+                    <button class="record-btn" onclick="toggleRecording()">
+                        <span id="recordText">🎤 Start Recording</span>
+                    </button>
+                    <div id="recordingStatus">Ready to record</div>
+                </div>
+                
+                <button class="btn" onclick="showScreen('quiz')">Take Today's Quiz →</button>
+            </div>
+            
+            <!-- Vocabulary Screen -->
+            <div id="vocabulary" class="screen">
+                <h2>📚 Vocabulary Bank</h2>
+                <div class="lesson-section">
+                    <h3>Greetings & Polite Expressions</h3>
+                    <div class="vocabulary-grid">
+                        <div class="vocab-card">Bonjour - Hello</div>
+                        <div class="vocab-card">Bonsoir - Good evening</div>
+                        <div class="vocab-card">Bonne nuit - Good night</div>
+                        <div class="vocab-card">Merci - Thank you</div>
+                        <div class="vocab-card">De rien - You're welcome</div>
+                        <div class="vocab-card">Excusez-moi - Excuse me</div>
+                    </div>
+                </div>
+                
+                <div class="lesson-section">
+                    <h3>Numbers 1-10</h3>
+                    <div class="vocabulary-grid">
+                        <div class="vocab-card">Un - 1</div>
+                        <div class="vocab-card">Deux - 2</div>
+                        <div class="vocab-card">Trois - 3</div>
+                        <div class="vocab-card">Quatre - 4</div>
+                        <div class="vocab-card">Cinq - 5</div>
+                        <div class="vocab-card">Six - 6</div>
+                        <div class="vocab-card">Sept - 7</div>
+                        <div class="vocab-card">Huit - 8</div>
+                        <div class="vocab-card">Neuf - 9</div>
+                        <div class="vocab-card">Dix - 10</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Voice Notes Screen -->
+            <div id="voiceNotes" class="screen">
+                <h2>🎤 Voice Practice Studio</h2>
+                <div class="voice-recorder">
+                    <h3>Practice Your Pronunciation</h3>
+                    <p>Record yourself saying French phrases and compare with native pronunciation.</p>
+                    
+                    <div class="lesson-section">
+                        <h4>Practice Phrases:</h4>
+                        <p>"Bonjour, je m'appelle [Your Name]"</p>
+                        <p>"Je suis étudiant en français"</p>
+                        <p>"Je prépare mon test pour le Canada"</p>
+                    </div>
+                    
+                    <button class="record-btn" onclick="toggleRecording()">
+                        <span id="recordText2">🎤 Start Recording</span>
+                    </button>
+                    <div id="recordingStatus2">Click the button to start recording</div>
+                    
+                    <div id="recordingsList">
+                        <h4>Your Recordings:</h4>
+                        <!-- Recordings will appear here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quiz Screen -->
+            <div id="quiz" class="screen">
+                <h2>📝 Daily Quiz - Day 1</h2>
+                <div class="quiz-container">
+                    <div class="quiz-question" id="quizQuestion">What does "Bonjour" mean?</div>
+                    
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectAnswer(this)">Goodbye</div>
+                        <div class="quiz-option" onclick="selectAnswer(this)">Hello</div>
+                        <div class="quiz-option" onclick="selectAnswer(this)">Thank you</div>
+                        <div class="quiz-option" onclick="selectAnswer(this)">Please</div>
+                    </div>
+                    
+                    <button class="btn btn-success" onclick="checkAnswer()">Submit Answer</button>
+                    <div id="quizResult"></div>
+                    
+                    <div style="margin-top: 20px;">
+                        <button class="btn" onclick="nextQuestion()">Next Question →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progress Screen -->
+            <div id="progress" class="screen">
+                <h2>📊 Your Progress</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="progressDays">1/90</div>
+                        <div>Days Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="progressQuizzes">0%</div>
+                        <div>Quiz Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="progressVoice">0</div>
+                        <div>Voice Practices</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="progressWords">15</div>
+                        <div>Words Mastered</div>
+                    </div>
+                </div>
+                
+                <div class="lesson-section">
+                    <h3>90-Day Progress Chart</h3>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center;">
+                        <p>Your progress will be tracked here as you complete daily lessons.</p>
+                        <div style="margin: 20px 0;">
+                            <div style="background: #e9ecef; height: 30px; border-radius: 15px; overflow: hidden;">
+                                <div id="progressChart" style="background: var(--success); height: 100%; width: 1%; transition: width 0.5s ease;"></div>
+                            </div>
+                        </div>
+                        <p><strong>Goal:</strong> Complete all 90 days before your PR test</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // App State
+        let currentDay = 1;
+        let totalDays = 90;
+        let wordsLearned = 15;
+        let streak = 1;
+        let isRecording = false;
+        let userProgress = {
+            day1: { completed: false, quizScore: 0, voicePractice: 0 }
+        };
+
+        // Initialize the app
+        function initializeApp() {
+            updateProgress();
+            updateDashboard();
+            showScreen('dashboard');
+        }
+
+        // Navigation
+        function showScreen(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected screen
+            document.getElementById(screenName).classList.add('active');
+            
+            // Activate corresponding nav item
+            document.querySelectorAll('.nav-item').forEach(item => {
+                if (item.textContent.toLowerCase().includes(screenName.toLowerCase())) {
+                    item.classList.add('active');
+                }
+            });
+        }
+
+        // Update progress bars and counters
+        function updateProgress() {
+            const progress = (currentDay / totalDays) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressChart').style.width = progress + '%';
+            document.getElementById('dayCounter').textContent = `Day ${currentDay}/${totalDays}`;
+            document.getElementById('currentDay').textContent = currentDay;
+            document.getElementById('completionRate').textContent = Math.round(progress) + '%';
+            document.getElementById('progressDays').textContent = `${currentDay}/${totalDays}`;
+        }
+
+        // Update dashboard statistics
+        function updateDashboard() {
+            document.getElementById('wordsLearned').textContent = wordsLearned;
+            document.getElementById('streakDays').textContent = streak;
+        }
+
+        // Voice recording functionality
+        function toggleRecording() {
+            isRecording = !isRecording;
+            const recordText = document.getElementById('recordText');
+            const recordText2 = document.getElementById('recordText2');
+            const status = document.getElementById('recordingStatus');
+            const status2 = document.getElementById('recordingStatus2');
+            const btn = document.querySelector('.record-btn');
+
+            if (isRecording) {
+                recordText.textContent = '⏹️ Stop Recording';
+                recordText2.textContent = '⏹️ Stop Recording';
+                status.textContent = '🔴 Recording... Speak now!';
+                status2.textContent = '🔴 Recording... Speak now!';
+                btn.classList.add('recording');
+                
+                // Simulate recording process
+                setTimeout(() => {
+                    if (isRecording) {
+                        addRecordingToList();
+                    }
+                }, 3000);
+            } else {
+                recordText.textContent = '🎤 Start Recording';
+                recordText2.textContent = '🎤 Start Recording';
+                status.textContent = '✅ Recording saved!';
+                status2.textContent = '✅ Recording saved!';
+                btn.classList.remove('recording');
+            }
+        }
+
+        function addRecordingToList() {
+            const recordingsList = document.getElementById('recordingsList');
+            const recordingItem = document.createElement('div');
+            recordingItem.className = 'vocab-card';
+            recordingItem.innerHTML = `
+                <strong>Recording ${new Date().toLocaleTimeString()}</strong>
+                <br>
+                <small>Click to play</small>
+            `;
+            recordingItem.onclick = function() {
+                alert('Playing recording... (In a real app, this would play your audio)');
+            };
+            recordingsList.appendChild(recordingItem);
+        }
+
+        // Quiz functionality
+        let currentQuestion = 0;
+        let selectedAnswer = null;
+        let score = 0;
+
+        const quizQuestions = [
+            {
+                question: "What does 'Bonjour' mean?",
+                options: ["Goodbye", "Hello", "Thank you", "Please"],
+                correct: 1
+            },
+            {
+                question: "How do you say 'Thank you' in French?",
+                options: ["Au revoir", "Merci", "S'il vous plaît", "Oui"],
+                correct: 1
+            },
+            {
+                question: "What is the French word for 'Yes'?",
+                options: ["Non", "Oui", "Merci", "Bonjour"],
+                correct: 1
+            }
+        ];
+
+        function loadQuestion() {
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('quizQuestion').textContent = question.question;
+            
+            const options = document.querySelectorAll('.quiz-option');
+            options.forEach((option, index) => {
+                option.textContent = question.options[index];
+                option.classList.remove('selected');
+            });
+            
+            selectedAnswer = null;
+            document.getElementById('quizResult').innerHTML = '';
+        }
+
+        function selectAnswer(element) {
+            document.querySelectorAll('.quiz-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedAnswer = Array.from(document.querySelectorAll('.quiz-option')).indexOf(element);
+        }
+
+        function checkAnswer() {
+            if (selectedAnswer === null) {
+                alert('Please select an answer!');
+                return;
+            }
+
+            const question = quizQuestions[currentQuestion];
+            const resultDiv = document.getElementById('quizResult');
+            
+            if (selectedAnswer === question.correct) {
+                resultDiv.innerHTML = '<div style="color: var(--success); font-weight: bold;">✅ Correct! Well done!</div>';
+                score++;
+            } else {
+                resultDiv.innerHTML = `<div style="color: var(--accent); font-weight: bold;">❌ Incorrect. The correct answer is: ${question.options[question.correct]}</div>`;
+            }
+            
+            // Update progress
+            document.getElementById('progressQuizzes').textContent = Math.round((score / (currentQuestion + 1)) * 100) + '%';
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion >= quizQuestions.length) {
+                currentQuestion = 0;
+                alert(`Quiz completed! Your score: ${score}/${quizQuestions.length}`);
+                score = 0;
+            }
+            loadQuestion();
+        }
+
+        // Audio simulation (in a real app, this would play actual audio)
+        function playAudio(word) {
+            const audioMap = {
+                'bonjour': 'Hello',
+                'aurevoir': 'Goodbye',
+                'merci': 'Thank you',
+                'silvousplait': 'Please',
+                'oui': 'Yes',
+                'non': 'No',
+                'jemaapelle': 'My name is...',
+                'commentcava': 'How are you?',
+                'etvous': 'And you?',
+                'jesuis': 'I am...'
+            };
+            alert(`Playing audio: ${audioMap[word]} (In a real app, you would hear the pronunciation)`);
+        }
+
+        // Initialize the app when the page loads
+        window.onload = initializeApp;
+    </script>
+</body>
+</html>
